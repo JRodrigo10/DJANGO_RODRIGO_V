@@ -1,0 +1,74 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<!--begin::Head-->
+
+<head>
+    {% include 'dashboard/complementos/head/head.html' %}
+    {% block head %}{% endblock %}
+</head>
+<!--end::Head-->
+
+<!--begin::Body-->
+
+<body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+    <!--begin::App Wrapper-->
+    <div class="app-wrapper">
+        <!--begin::Header-->
+        {% include 'dashboard/complementos/topbar/topbar.html' %}
+        <!--end::Header-->
+
+        <!--begin::Sidebar-->
+        {% include 'dashboard/complementos/sidebar/sidebar.html' %}
+        <!--end::Sidebar-->
+
+        <!--begin::App Main-->
+        <main class="app-main">
+            <!--begin::App Content Header-->
+            <div class="app-content-header">
+                <!--begin::Container-->
+                <div class="container-fluid">
+                    <!--begin::Row-->
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <h3 class="mb-0">{% block content_title %}Dashboard{% endblock %}</h3>
+                        </div>
+                        <div class="col-sm-6">
+                            <ol class="breadcrumb float-sm-end">
+                                <li class="breadcrumb-item"><a href="{% url 'dashboard' %}">Home</a></li>
+                                {% block breadcrumb %}{% endblock %}
+                            </ol>
+                        </div>
+                    </div>
+                    <!--end::Row-->
+                </div>
+                <!--end::Container-->
+            </div>
+            <!--end::App Content Header-->
+
+            <!--begin::App Content-->
+            <div class="app-content">
+                <!--begin::Container-->
+                <div class="container-fluid">
+                    {% block content %}{% endblock %}
+                </div>
+                <!--end::Container-->
+            </div>
+            <!--end::App Content-->
+        </main>
+        <!--end::App Main-->
+
+        <!--begin::Footer-->
+        {% include 'dashboard/complementos/footer/footer.html' %}
+        <!--end::Footer-->
+    </div>
+    <!--end::App Wrapper-->
+
+    <!--begin::Script-->
+    {% include 'dashboard/complementos/scripts/scripts.html' %}
+    {% block extra_scripts %}{% endblock %}
+    <!--end::Script-->
+</body>
+<!--end::Body-->
+
+</html>

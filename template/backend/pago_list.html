@@ -1,0 +1,73 @@
+{% extends 'backend/base_dashboard.html' %}
+
+{% block title %}Lista de Pagos{% endblock %}
+
+{% block breadcrumb %}
+<li class="breadcrumb-item active" aria-current="page">Pago</li>
+{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <a href="{% url 'backend:pago_create' %}" class="btn btn-primary btn-sm rounded-0">
+            <i class="fa-solid fa-plus-circle"></i> ADD NEW
+        </a>
+        <button class="btn btn-light btn-sm border rounded-0 ms-2">
+            <i class="fa-solid fa-upload"></i> EXPORT <i class="fa-solid fa-chevron-right ms-1"></i>
+        </button>
+    </div>
+    
+    <div class="d-flex align-items-center">
+        <div class="input-group input-group-sm w-auto me-3">
+            <button class="btn btn-light border rounded-0" type="button"><i class="fa-solid fa-chevron-right"></i></button>
+            <input type="text" class="form-control rounded-0" placeholder="Search">
+            <button class="btn btn-light border rounded-0" type="button"><i class="fa-solid fa-search"></i></button>
+        </div>
+        <span class="me-2 text-muted small">Results</span>
+        <select class="form-select form-select-sm rounded-0 w-auto">
+            <option>10</option>
+            <option>20</option>
+            <option>50</option>
+        </select>
+    </div>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-hover table-bordered mb-0 align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th class="text-center" style="width: 50px;"><i class="fa-solid fa-times"></i></th>
+                <th class="text-center" style="width: 150px;">Action</th>
+                <th>Pedido</th>
+                <th>Transaccion Id</th>
+                <th>Monto</th>
+                <th>Metodo</th>
+                <th>Estado</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in object_list %}
+            <tr>
+                <td class="text-center"><i class="fa-solid fa-times text-muted"></i></td>
+                <td class="text-center action-btns">
+                    <div class="btn-group" role="group">
+                        <a href="#" class="btn btn-primary text-white border-0 rounded-0" title="Ver" style="background-color: #64b5f6;"><i class="fa-solid fa-eye"></i></a>
+                        <a href="{% url 'backend:pago_update' item.id %}" class="btn btn-warning text-dark border-0 rounded-0" title="Editar" style="background-color: #ffca28;"><i class="fa-solid fa-pencil-alt"></i></a>
+                        <a href="{% url 'backend:pago_delete' item.id %}" class="btn btn-danger text-white border-0 rounded-0" title="Eliminar" style="background-color: #ef5350;"><i class="fa-solid fa-times-circle"></i></a>
+                    </div>
+                </td>
+                <td>{{ item.pedido }}</td>
+                <td>{{ item.transaccion_id }}</td>
+                <td>{{ item.monto }}</td>
+                <td>{{ item.metodo }}</td>
+                <td>{{ item.estado }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="10" class="text-center py-4">No hay registros.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'backend/base_dashboard.html' %}
+
+{% block title %}Dashboard Principal{% endblock %}
+
+{% block breadcrumb %}
+<li class="breadcrumb-item active" aria-current="page">Dashboard</li>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="alert alert-primary" role="alert">
+                <h5 class="alert-heading">Bienvenido al panel</h5>
+                <p>Has iniciado sesión correctamente y estás en el dashboard principal.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Usuarios</h5>
+                    <p class="card-text">Total de usuarios activos en el sistema.</p>
+                    <span class="badge bg-primary">124</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Pedidos</h5>
+                    <p class="card-text">Pedidos procesados hoy.</p>
+                    <span class="badge bg-success">39</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Ventas</h5>
+                    <p class="card-text">Monto estimado de ventas esta semana.</p>
+                    <span class="badge bg-warning text-dark">$7.200</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
